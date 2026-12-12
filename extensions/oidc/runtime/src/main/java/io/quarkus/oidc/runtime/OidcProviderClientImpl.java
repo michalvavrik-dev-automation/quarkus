@@ -208,8 +208,7 @@ public class OidcProviderClientImpl implements OidcProviderClient, Closeable {
                     oidcConfig, asyncCredentials);
         }
         var filteredRequest = filterHttpRequest(requestProps, OidcEndpoint.Type.JWKS, request, null)
-                .flatMap(httpRequest -> client.observe(OidcEndpoint.Type.JWKS,
-                        OidcCommonUtils.sendRequest(vertx, httpRequest, oidcConfig.useBlockingDnsLookup())));
+                .flatMap(httpRequest -> OidcCommonUtils.sendRequest(vertx, httpRequest, oidcConfig.useBlockingDnsLookup()));
         return new PreparedHttpRequest(filteredRequest, credentialsToRetry);
     }
 
@@ -273,10 +272,10 @@ public class OidcProviderClientImpl implements OidcProviderClient, Closeable {
             request.putHeader(OidcCommonUtils.COOKIE_REQUEST_HEADER, cookies);
         }
         return filterHttpRequest(requestProps, OidcEndpoint.Type.USERINFO, request, null)
-                .flatMap(httpRequest -> client.observe(OidcEndpoint.Type.USERINFO, OidcCommonUtils
+                .flatMap(httpRequest -> OidcCommonUtils
                         .sendRequest(vertx,
                                 httpRequest.putHeader(AUTHORIZATION_HEADER, OidcConstants.BEARER_SCHEME + " " + token),
-                                oidcConfig.useBlockingDnsLookup())))
+                                oidcConfig.useBlockingDnsLookup()))
                 .flatMap(resp -> getUserInfo(requestProps, resp));
     }
 
@@ -512,8 +511,7 @@ public class OidcProviderClientImpl implements OidcProviderClient, Closeable {
         }
         // Retry up to three times with a one-second delay between the retries if the connection is closed.
         var preparedResponse = filterHttpRequest(requestProps, endpointType, request, buffer)
-                .flatMap(httpRequest -> client.observe(endpointType,
-                        httpRequest.sendBuffer(OidcCommonUtils.getRequestBuffer(requestProps, buffer))))
+                .flatMap(httpRequest -> httpRequest.sendBuffer(OidcCommonUtils.getRequestBuffer(requestProps, buffer)))
                 .onFailure(SocketException.class)
                 .retry()
                 .atMost(oidcConfig.connectionRetryCount())

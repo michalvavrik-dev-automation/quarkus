@@ -732,7 +732,7 @@ public class OidcCommonUtils {
             request.putHeader(COOKIE_REQUEST_HEADER, cookies);
         }
         return applyRequestFilters(requestFilters, OidcEndpoint.Type.DISCOVERY, request, requestProps, null)
-                .chain(() -> client.observe(Type.DISCOVERY, sendRequest(vertx, request, blockingDnsLookup)))
+                .chain(() -> sendRequest(vertx, request, blockingDnsLookup))
                 .flatMap(resp -> filterHttpResponse(requestProps, resp, responseFilters, Type.DISCOVERY)
                         .map(buffer -> {
                             if (resp.statusCode() == 200) {

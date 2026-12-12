@@ -216,7 +216,6 @@ public class MicrometerProcessor {
     @BuildStep
     @Consume(RootMeterRegistryBuildItem.class)
     @Consume(LoggingSetupBuildItem.class)
-    @io.quarkus.deployment.annotations.Produce(io.quarkus.deployment.metrics.MetricsRegistriesReadyBuildItem.class)
     @Record(ExecutionTime.RUNTIME_INIT)
     void configureRegistry(MicrometerRecorder recorder,
             List<MicrometerRegistryProviderBuildItem> providerClassItems,

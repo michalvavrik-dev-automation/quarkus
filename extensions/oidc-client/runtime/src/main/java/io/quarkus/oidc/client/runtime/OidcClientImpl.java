@@ -281,8 +281,7 @@ public class OidcClientImpl implements OidcClient {
         Buffer buffer = OidcCommonUtils.encodeForm(body);
         Uni<HttpRequest<Buffer>> filteredRequest = filterHttpRequest(requestProps, endpointType, request, buffer);
         Uni<HttpResponse<Buffer>> response = filteredRequest
-                .flatMap(httpRequest -> client.observe(endpointType,
-                        httpRequest.sendBuffer(OidcCommonUtils.getRequestBuffer(requestProps, buffer))))
+                .flatMap(httpRequest -> httpRequest.sendBuffer(OidcCommonUtils.getRequestBuffer(requestProps, buffer)))
                 .onFailure(SocketException.class)
                 .retry()
                 .atMost(oidcConfig.connectionRetryCount())
