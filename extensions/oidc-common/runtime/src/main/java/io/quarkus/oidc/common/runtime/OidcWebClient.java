@@ -53,7 +53,7 @@ public final class OidcWebClient implements Closeable {
     public static OidcWebClient create(OidcCommonConfig oidcConfig, OidcTlsSupport tlsSupport, Vertx vertx,
             ProxyConfigurationRegistry proxyConfigurationRegistry, String clientUser) {
         var tlsConfigSupport = tlsSupport.forConfig(oidcConfig.tls());
-        var webClient = createWebClient(oidcConfig, tlsConfigSupport, vertx, proxyConfigurationRegistry, clientUser);
+        var webClient = createWebClient(oidcConfig, tlsConfigSupport, vertx, proxyConfigurationRegistry);
         final Runnable onClose;
         if (tlsConfigSupport.useTlsRegistryAndMtls()) {
             onClose = Arc.requireContainer().select(CertificateUpdateEventListener.class).get()
@@ -65,10 +65,8 @@ public final class OidcWebClient implements Closeable {
     }
 
     private static WebClient createWebClient(OidcCommonConfig oidcConfig, OidcTlsSupport.TlsConfigSupport tlsConfigSupport,
-            Vertx vertx, ProxyConfigurationRegistry proxyConfigurationRegistry, String clientUser) {
+            Vertx vertx, ProxyConfigurationRegistry proxyConfigurationRegistry) {
         WebClientOptions options = new WebClientOptions().setFollowRedirects(oidcConfig.followRedirects());
-        // POC: enables Vert.x HTTP client metrics (Micrometer 'http.client.*') for this OIDC web client
-        options.setMetricsName("oidc|" + clientUser.replace("`", "").replace(' ', '-'));
         OidcCommonUtils.setHttpClientOptions(oidcConfig, options, new PoolOptions(), tlsConfigSupport,
                 proxyConfigurationRegistry);
         return WebClient.create(vertx, options);
