@@ -103,6 +103,7 @@ public class OidcClientBuildStep {
                 // OIDC clients are created with synthetic beans initialized during RUNTIME_INIT, like the Vert.x instance,
                 // the TLS registry or a CredentialsProvider recorded at runtime, therefore ensure that init has run first
                 .afterBuildItem(SyntheticBeansRuntimeInitBuildItem.class)
+                .afterBuildItem(io.quarkus.deployment.metrics.MetricsRegistriesReadyBuildItem.class)
                 .onStart((ctx, beanContainer) -> OidcClientRecorder.initOidcClients(beanContainer));
     }
 
