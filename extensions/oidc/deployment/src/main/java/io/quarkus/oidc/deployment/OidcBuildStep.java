@@ -382,6 +382,7 @@ public class OidcBuildStep {
                 // the Oidc event observers and the beans used to create the static tenants, like the CredentialsProvider,
                 // can be, or can inject, synthetic beans initialized during the RUNTIME_INIT
                 .afterBuildItem(SyntheticBeansRuntimeInitBuildItem.class)
+                .afterBuildItem(io.quarkus.deployment.metrics.MetricsRegistriesReadyBuildItem.class)
                 .require(ProxyConfigurationRegistry.class)
                 .require(TlsConfigurationRegistry.class)
                 .require(Vertx.class)
