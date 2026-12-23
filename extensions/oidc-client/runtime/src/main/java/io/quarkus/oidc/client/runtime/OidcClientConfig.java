@@ -194,10 +194,13 @@ public interface OidcClientConfig extends OidcClientCommonConfig {
     Optional<Duration> refreshInterval();
 
     /**
-     * Maximum number of sets of additional grant parameters for which an OIDC client filter or another
-     * {@link AbstractTokensProducer} extension caches the tokens.
-     * Tokens requested with additional grant parameters, for example, with different scopes or subject tokens
-     * returned from {@code AbstractTokensProducer#additionalParameters()}, are cached per set of parameters.
+     * Maximum number of sets of additional grant parameters for which an OIDC client filter, another
+     * {@link AbstractTokensProducer} extension, or an OIDC token propagation filter which exchanges tokens
+     * caches the tokens.
+     * Tokens requested with additional grant parameters, for example, with different scopes returned from
+     * {@code AbstractTokensProducer#additionalParameters()} or with different incoming access tokens to exchange,
+     * are cached per set of parameters.
+     * Set this property to {@code 0} to not cache such tokens at all.
      * This number is approximate, the cache can briefly exceed it when tokens are requested concurrently.
      * This property is not relevant when tokens are acquired with the configured grant only, without additional
      * grant parameters, because such tokens are always cached.
