@@ -23,7 +23,8 @@ public class OidcClientConfigTest {
 
     @Test
     public void testTokenCacheMaxSizeDefaultsToConfigMappingDefault() {
-        assertEquals(new OidcClientConfigBuilder().build().tokenCacheMaxSize(), new OidcClientConfig().tokenCacheMaxSize());
+        var configMappingDefaults = new OidcClientConfigBuilder().id("default-values").build();
+        assertEquals(configMappingDefaults.tokenCacheMaxSize(), new OidcClientConfig().tokenCacheMaxSize());
     }
 
 }
